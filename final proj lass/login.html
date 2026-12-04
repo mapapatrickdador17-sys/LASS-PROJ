@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Fuel Cost Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Login / Sign up screen ===== -->
+  <section id="authScreen" class="auth-wrap">
+    <div class="card auth-card">
+      <h1>Trip Fuel Cost Calculator</h1>
+      <p class="sub" id="authSub">Log in to continue.</p>
+
+      <form id="authForm" autocomplete="on">
+        <label for="authUser">Username</label>
+        <input id="authUser" autocomplete="username" required>
+
+        <label for="authPass">Password</label>
+        <input id="authPass" type="password" autocomplete="current-password" required>
+
+        <div id="confirmWrap" hidden>
+          <label for="authConfirm">Confirm password</label>
+          <input id="authConfirm" type="password" autocomplete="new-password">
+        </div>
+
+        <div class="btns">
+          <button type="submit" id="authBtn">Log in</button>
+        </div>
+        <div class="err" id="authError"></div>
+      </form>
+
+      <p class="small muted">
+        <span id="authSwitchText">No account yet?</span>
+        <a href="#" id="authSwitch">Create one</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Main app (shown after login) ===== -->
+  <main id="app" hidden>
+    <header class="topbar">
+      <div>
+        <h1>Trip Fuel Cost Calculator</h1>
+        <p class="sub">Estimate the fuel needed and the total cost of a trip, with the math shown.</p>
+      </div>
+      <div class="userbox">
+        <span class="muted small">Signed in as <b id="userLabel"></b></span>
+        <button id="logoutBtn" class="ghost">Log out</button>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <!-- 1-5: Inputs and unit selection -->
+      <section class="card">
+        <h2>Trip details</h2>
+
+        <label for="name">Trip name</label>
+        <input id="name" placeholder="e.g., Kamuning to PUP Main Building">
+
+        <label for="dist">Total distance</label>
+        <div class="row">
+          <input id="dist" type="number" min="0" step="any" placeholder="12">
+          <select id="distUnit" class="unit">
+            <option value="1">km</option>
+            <option value="1.609344">miles</option>
+          </select>
+        </div>
+
+        <label for="eff">Fuel efficiency</label>
+        <div class="row">
+          <input id="eff" type="number" min="0" step="any" placeholder="10">
+          <select id="effUnit" class="unit">
+            <option value="1">km/L</option>
+            <option value="0.425144">mpg (US)</option>
+          </select>
+        </div>
+
+        <label for="price">Fuel price</label>
+        <div class="row">
+          <input id="price" type="number" min="0" step="any" placeholder="62.50">
+          <select id="priceUnit" class="unit">
+            <option value="1">₱ / L</option>
+            <option value="0.264172">₱ / gal (US)</option>
+          </select>
+        </div>
+
+        <div class="btns">
+          <button id="calcBtn">Calculate</button>
+          <button id="saveBtn" class="ghost">Save trip</button>
+        </div>
+        <div class="err" id="error"></div>
+      </section>
+
+      <!-- 6, 7, 12: Results -->
+      <section class="card">
+        <h2>Results</h2>
+        <div id="results" class="muted">Enter your trip details and press Calculate.</div>
+        <div id="converted" class="muted small"></div>
+      </section>
+
+      <!-- 8: Mathematical solution -->
+      <section class="card full">
+        <h2>Mathematical solution</h2>
+        <div id="math" class="muted">The step-by-step solution appears here after you calculate.</div>
+      </section>
+
+      <!-- 9-11: Saved trips -->
+      <section class="card full">
+        <h2>Saved trips</h2>
+        <div id="savedList" class="muted">No saved trips yet.</div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

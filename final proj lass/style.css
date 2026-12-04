@@ -1,0 +1,125 @@
+/* ===== 1. Theme colors (light and dark) ===== */
+:root {
+  --bg: #f6f7f4;
+  --card: #ffffff;
+  --ink: #1d2a24;
+  --mute: #5d6b64;
+  --line: #dfe4de;
+  --accent: #1f7a4d;
+  --accent-soft: #e8f3ec;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121815;
+    --card: #1a221e;
+    --ink: #e8efe9;
+    --mute: #9aa8a0;
+    --line: #2b3731;
+    --accent: #4cc38a;
+    --accent-soft: #1f3328;
+    --danger: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+/* ===== 2. Base ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+main { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 1.7rem; margin: 8px 0 2px; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.sub { color: var(--mute); margin: 0 0 20px; }
+.muted { color: var(--mute); }
+.small { font-size: 0.85rem; margin-top: 12px; }
+
+/* ===== 3. Layout ===== */
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.full { grid-column: 1 / -1; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+/* ===== 4. Form controls ===== */
+label { display: block; font-size: 0.85rem; color: var(--mute); margin: 10px 0 4px; }
+.row { display: flex; gap: 8px; }
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.unit { max-width: 110px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--accent); }
+button.delete { background: transparent; color: var(--danger); border-color: var(--danger); padding: 6px 10px; }
+.btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.err { color: var(--danger); font-size: 0.9rem; min-height: 1.2em; margin-top: 8px; }
+
+/* ===== 5. Results ===== */
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 140px; background: var(--accent-soft); border-radius: 10px; padding: 12px; }
+.stat b { display: block; font-size: 1.5rem; color: var(--accent); }
+.stat span { font-size: 0.8rem; color: var(--mute); }
+
+/* ===== 6. Math solution ===== */
+.math {
+  overflow-x: auto;
+  white-space: pre;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+/* ===== 7. Saved trips ===== */
+.trip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.trip small { display: block; color: var(--mute); }
+.trip .btns { margin: 0; }
+
+/* ===== 8. Login / Sign up ===== */
+[hidden] { display: none !important; }
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth-card { width: 100%; max-width: 380px; }
+.auth-card h1 { font-size: 1.4rem; }
+.auth-card a { color: var(--accent); font-weight: 600; }
+
+/* ===== 9. Top bar (title + logout) ===== */
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.userbox { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.userbox .small { margin: 0; }
